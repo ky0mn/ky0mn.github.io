@@ -1,0 +1,135 @@
+:root {
+    /* b = btn
+       s = shadow */
+    --on-b: #81c784;
+    --on-s-b: #5b8b5d;
+
+    --off-b: #ffffff;
+    --off-s-b: #808080;
+}
+
+html {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+
+    * {
+        margin: 0;
+        padding: 0;
+        cursor: default;
+    }
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    min-width: 100%;
+    min-height: 100vh;
+}
+
+.tgl {
+    /* values ============================================================= */
+    --box-h: 150px; /* btn's height */
+    --shadow-p: calc(var(--box-h) / 5); /* box-shadow size */ 
+    --z: 1; /* z-index */
+    --pad: 7; /* number of divide for padding */
+    --box-w: 2.5; /* btn's width ([--box-w] times) */
+
+    /* style ============================================================== */
+    height: var(--box-h);
+    width: calc(var(--box-h) * var(--box-w));
+    background: var(--on-b);
+    box-shadow: inset var(--shadow-p) var(--shadow-p) calc(var(--shadow-p) * 1.5) var(--on-s-b);
+    border-radius: calc(var(--box-h) / 2);
+
+    display: block;
+    padding: calc(var(--box-h) / var(--pad));
+    box-sizing: border-box;
+    overflow: hidden;
+
+    transition: all .3s ease;
+
+    /* position =========================================================== */
+    margin: auto;
+    flex-shrink: 0;
+    z-index: var(--z);
+    position: relative;
+
+    /* hover ============================================================== */
+    &:hover {
+        cursor: pointer;
+    }
+
+    /* disabled ============================================================ */
+    &.disabled {
+        background: var(--off-b);
+        box-shadow: inset var(--shadow-p) var(--shadow-p) calc(var(--shadow-p) * 1.5) var(--off-s-b);
+    }
+
+    /* circle ============================================================= */
+    .tgl_b {
+        /* values ========================================================= */
+        --b-h: calc(var(--box-h) * (1 - 2 / var(--pad))); /* circle's size */
+        --s-p: calc(var(--shadow-p) / 1.5); /* circle's shadow size */
+
+        /* style ========================================================== */
+        height: var(--b-h);
+        width: var(--b-h);
+        border-radius: calc(var(--b-h) / 2);
+        background: #ffffff25;
+        backdrop-filter: blur(16px) saturate(180%);
+        -webkit-backdrop-filter: blur(16px) saturate(180%); /* backdrop filter for safari */
+        border: calc(var(--b-h) / var(--pad) / 8) solid #ffffffaa;
+        box-shadow: var(--s-p) var(--s-p) calc(var(--s-p) * 1.5) #88888820;
+
+        display: block;
+        box-sizing: border-box;
+
+        transition: all .3s ease;
+        transform: translateX(0);
+
+        /* position ======================================================= */
+        z-index: calc(var(--z) + 1);
+        position: relative;
+
+        /* toggle ========================================================= */
+        &.play {
+            transform: translateX(calc(var(--box-h) * (var(--box-w) - 1)));
+        }
+    }
+}
+
+#settings {
+    position: fixed;
+    width: 310px;
+    padding: 15px;
+    padding-bottom: 30px;
+    right: 10px;
+    top: 10px;
+    background: #80808080;
+    z-index: 9999;
+
+    p, input {
+        font-size: 20px;
+        white-space: pre-wrap;
+    }
+
+    input {
+        height: 23px;
+        width: 300px;
+    }
+}
+
+#copyright {
+    position: fixed;
+    font-size: 15px;
+    color: #555;
+    opacity: 0.5;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    text-decoration: none;
+    white-space: nowrap;
+}
